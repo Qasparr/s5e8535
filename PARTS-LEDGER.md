@@ -54,6 +54,47 @@ marked, never vanished.
 
 ---
 
+## Plates annex — the design layer these parts answer to
+
+On 2026-12-07 the founder handed over ten firmware plates
+("These are relevant to the firmware i believe"). They are seated
+byte-identical, with a full index, at the Enclave goal's exhibit
+seat: `~/workspace/goals/pentest-sovereign-enclave/files/plates/`
+(`PLATES-INDEX.md`). The plates are the **design layer**; this
+ledger's parts are the work that answers to it:
+
+- **Plate I — 13 Node Trivne Circuit** ↔ the whole ledger: every
+  part is a node of the circuit, E13 Anchor (PQPE Root) at its
+  centre.
+- **Plate II — HAL Telemetry Filter + Mali Cross-Platform
+  Driver** ↔ rows 1–2: the house vendor layer and the Vulkan
+  driver work answer to its stack (HAL filter above, PanVK core,
+  gralloc/DRM shims, Mali-G68 MP2 below), and its telemetry rule
+  is the house telemetry rule.
+- **Plate III — UEFI Shim Boot Chain + SIM vs REAL Proof** ↔ the
+  boot design behind rows 5–6: EDK2 shim, ML-DSA constitution
+  signature check, Device Care Gate, Enclave boot — and the
+  SIM/REAL distinction the design itself draws (simulation
+  validates logic, explicitly non-physical; real mode is reserved
+  for hardware verification).
+- **Plate IV — 49 to 4 CA Collapse** ↔ the trust posture behind
+  row 5: 49 vendor/carrier/store keyrings collapsed through the
+  Device Care Gate Filters to four roots, the PQPE Root first.
+- **The CLEO dial plate and clock face** ↔ the Doctrine clock
+  record the house dates by; **the TVRRIS VERITATIS seal** ↔ the
+  verification furniture (AVBVS · VESTIGATOR · TABVLA); **the
+  Wandenreich plate** (held in two copies, not byte-identical) ↔
+  the Enclave/QIRA design surface; **the quantum card** ↔ the
+  post-quantum posture at emblem tier only.
+
+Standing, printed with the annex as it stands in the index: the
+plates are design exhibits — no plate is a build, a run, or proof
+of anything beyond its own design content, and a plate's printed
+self-verdicts ("SIMULATION COMPLETE", "RUNNING PID 70421") are
+ink, weighed as design content only.
+
+---
+
 Colophon: authored by the desk under the reshaped resumption of
 2026-12-07. States of record are as of this seating; each rests on
 the house record named in its row.
