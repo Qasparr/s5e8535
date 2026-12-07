@@ -1,0 +1,12 @@
+[submodule "upstream/android_device_samsung_a14x"]
+	path = upstream/android_device_samsung_a14x
+	url = https://github.com/s5e8535/android_device_samsung_a14x.git
+[submodule "upstream/android_device_samsung_s5e8535-common"]
+	path = upstream/android_device_samsung_s5e8535-common
+	url = https://github.com/s5e8535/android_device_samsung_s5e8535-common.git
+[submodule "upstream/android_hardware_samsung_slsi-linaro_config"]
+	path = upstream/android_hardware_samsung_slsi-linaro_config
+	url = https://github.com/s5e8535/android_hardware_samsung_slsi-linaro_config.git
+[submodule "upstream/android_hardware_samsung_slsi-linaro_graphics"]
+	path = upstream/android_hardware_samsung_slsi-linaro_graphics
+	url = https://github.com/s5e8535/android_hardware_samsung_slsi-linaro_graphics.git
