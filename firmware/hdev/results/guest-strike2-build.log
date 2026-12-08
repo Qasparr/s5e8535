@@ -1,0 +1,119 @@
+=== guest-strike2-build start: 2026-12-07T22:35:10Z ===
+outbox mounted
+--- native build + batteries ---
+mkdir -p build build-arm64
+cc -std=c11 -Wall -Wextra -O2 -Iinclude -Itests -fPIC -shared -o build/libhdev.so src/hdev_bus.c src/hdev_touch.c src/hdev_touch_ili.c src/hdev_panel.c src/hdev_nfc.c src/hdev_audio.c src/hdev_shub.c src/hdev_camera.c src/hdev_fingerprint.c src/hdev_power.c src/hdev_modem.c
+cc -std=c11 -Wall -Wextra -O2 -Iinclude -Itests -o build/test_touch tests/test_touch.c src/hdev_touch.c src/hdev_bus.c tests/hdev_mock.c
+cc -std=c11 -Wall -Wextra -O2 -Iinclude -Itests -o build/test_nfc tests/test_nfc.c src/hdev_nfc.c src/hdev_bus.c tests/hdev_mock.c
+cc -std=c11 -Wall -Wextra -O2 -Iinclude -Itests -o build/test_seats tests/test_seats.c src/hdev_bus.c src/hdev_touch.c src/hdev_touch_ili.c src/hdev_panel.c src/hdev_nfc.c src/hdev_audio.c src/hdev_shub.c src/hdev_camera.c src/hdev_fingerprint.c src/hdev_power.c src/hdev_modem.c tests/hdev_mock.c
+./build/test_touch
+hdev_touch battery — NT36672A seat
+  ok  1  probe: sequence completes against a true part
+  ok  2  probe: software reset wrote 0xAA to SWRST_N8 (0x3F0FE)
+  ok  3  probe: boot-ready written to BOOT_RDY (0x3F10D)
+  ok  4  probe: lands in PROBED
+  ok  5  law: frame read refused before start
+  ok  6  start: PROBED -> ACTIVE
+  ok  7  frame: lawful frame decodes
+  ok  8  frame: two contacts
+  ok  9  frame: slot 0 fields strike true
+  ok 10  frame: slot 2 at the DTS ceiling edge stands
+  ok 11  frame: BTN_TOUCH raised
+  ok 12  checksum: corrupted frame refused entire
+  ok 13  ceiling: out-of-range contact dropped, other stands
+  ok 14  host cmd: known command meets the empty seat
+  ok 15  host cmd: foreign command refused as argument
+  ok 16  suspend: ACTIVE -> SUSPENDED
+  ok 17  law: no frames while suspended
+  ok 18  resume: SUSPENDED -> ACTIVE
+  ok 19  power off: lands in OFF
+  ok 20  identity: a foreign part is refused, module stays OFF
+  ok 21  empty seat: probe refuses without an executor
+hdev_touch: 21/21 checks passed
+./build/test_nfc
+hdev_nfc battery — PN547 seat
+  ok  1  law: no frames while OFF
+  ok  2  download: sequence completes
+  ok  3  download: lands in download posture
+  ok  4  download: transcript matches the tree's sequence
+  ok  5  on: VEN raised, state ON
+  ok  6  transport: a frame that disagrees with itself is refused
+  ok  7  transport: a lawful NCI frame is carried
+  ok  8  transport: the frame went to 0x2B
+  ok  9  read: header-led read returns the whole frame
+  ok 10  read: CORE_RESET_NTF recognised at the head
+  ok 11  off: VEN and FIRM dropped
+hdev_nfc: 11/11 checks passed
+./build/test_seats
+hdev seats battery — panel, ili, audio, shub,
+  camera, fingerprint, power, modem
+  ok  1  panel: power law completes
+  ok  2  panel: transcript walks enable, rails, reset pulse
+  ok  3  panel: lands in READY
+  ok  4  panel: display-on meets the DSI empty seat, state holds
+  ok  5  panel: brightness held as contract
+  ok  6  panel: brightness beyond 255 refused
+  ok  7  panel: power off mirrors the law
+  ok  8  ili: probe before power is a state error
+  ok  9  ili: power law completes
+  ok 10  ili: identity meets the protocol empty seat
+  ok 11  ili: power off
+  ok 12  audio: OFF -> ON leap refused
+  ok 13  audio: a lawful DAI is held
+  ok 14  audio: a rate outside the set is refused
+  ok 15  audio: channels beyond the seat refused
+  ok 16  audio: the bias law walks one step at a time
+  ok 17  audio: commit meets the register empty seat
+  ok 18  shub: a silent sensor's frame is refused
+  ok 19  shub: enable accelerometer
+  ok 20  shub: vector frame decodes field for field
+  ok 21  shub: a type beyond the vocabulary refused
+  ok 22  camera: JN1 power law lands in STANDBY
+  ok 23  camera: transcript walks rails, reset held, clock, release
+  ok 24  camera: a lawful stream shape is held
+  ok 25  camera: lanes beyond four refused
+  ok 26  camera: commit meets the register empty seat
+  ok 27  camera: power off
+  ok 28  fingerprint: no transfers while OFF
+  ok 29  fingerprint: power law completes
+  ok 30  fingerprint: a bounded transfer is carried
+  ok 31  fingerprint: an oversize transfer refused
+  ok 32  fingerprint: the irq line reads back
+  ok 33  fingerprint: power off
+  ok 34  power: a lawful answer is returned
+  ok 35  power: an impossible answer is judged, not believed
+  ok 36  power: charge control with no source refused
+  ok 37  power: a bounded control write lands
+  ok 38  power: a control write beyond bounds refused
+  ok 39  power: a read-only property refuses writes
+  ok 40  power: the standing backend refuses honestly
+  ok 41  modem: no channels before READY
+  ok 42  modem: boot rings the doorbell
+  ok 43  modem: the doorbell transcript is one pulse
+  ok 44  modem: CP ready
+  ok 45  modem: the BOOT channel is never opened by hand
+  ok 46  modem: FMT and RAW open in READY
+  ok 47  modem: a second opening of an open channel refused
+  ok 48  modem: a crash closes every channel at once
+  ok 49  modem: CRASHED opens nothing
+  ok 50  modem: CRASHED returns only through DOWN
+hdev seats: 50/50 checks passed
+--- aarch64 cross build ---
+aarch64-linux-gnu-gcc -std=c11 -Wall -Wextra -O2 -Iinclude -Itests -fPIC -shared -o build-arm64/libhdev.so src/hdev_bus.c src/hdev_touch.c src/hdev_touch_ili.c src/hdev_panel.c src/hdev_nfc.c src/hdev_audio.c src/hdev_shub.c src/hdev_camera.c src/hdev_fingerprint.c src/hdev_power.c src/hdev_modem.c
+build/libhdev.so:       ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, BuildID[sha1]=6749d5ad6a22c8f379cae87527c4bd42452b31bf, not stripped
+build-arm64/libhdev.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=40a67f2226280ef6bb46de1dcf4a4e21d64699d3, not stripped
+build-arm64/:
+total 36
+drwxr-xr-x 2 root    root     4096 Dec  7 22:36 .
+drwxrwx--- 7 chamber chamber  4096 Dec  7 22:35 ..
+-rwxr-xr-x 1 root    root    73472 Dec  7 22:36 libhdev.so
+
+build/:
+total 116
+drwxr-xr-x 2 root    root     4096 Dec  7 22:35 .
+drwxrwx--- 7 chamber chamber  4096 Dec  7 22:35 ..
+-rwxr-xr-x 1 root    root    22760 Dec  7 22:35 libhdev.so
+-rwxr-xr-x 1 root    root    21544 Dec  7 22:35 test_nfc
+-rwxr-xr-x 1 root    root    36224 Dec  7 22:35 test_seats
+-rwxr-xr-x 1 root    root    21888 Dec  7 22:35 test_touch
+--- bloom out ---
