@@ -30,24 +30,37 @@ blocked part names its block.
 
 | # | Part | State of record | Seat / note |
 |---|---|---|---|
-| 1 | **House vendor layer** — the house-written layer standing where the vendor's pieces sit | NOT STARTED — design premise seated (common ARM64 infrastructure; signatures differ; house signs) | To be authored in this repo. The `proprietary-files.txt` lists in the reference trees mark the seats it must fill; the payloads are never fetched — the parts are written. |
-| 2 | **Vulkan driver work** — cross-platform graphics drivers written once against Vulkan, so the platform underneath stops mattering | BENCH SEATED — the vulkan-toolbox stands in the house's samsungknoxxxedtf-out repo: NDK toolchain fetched, aarch64 caps probe and compute dispatchers compiled, SPIR-V shaders validated; its bench passed the desk's run 6/6 | The driver layer proper is not started. The s5e8535 org's real graphics tree (`slsi-linaro_graphics`) stands pinned here as reference. |
+| 1 | **House vendor layer** — the house-written layer standing where the vendor's pieces sit | FIRST STRIKE BUILT IN-CHAMBER (2026-12-07) — the HVK driver layer (row 2) is the vendor layer's first authored part: cross-compiled for aarch64 inside the virtio quarantine guest, batteries passed in-chamber, artifact bloomed out hashed. **Amended 2026-12-07 (strike 2): SECOND PART SET BUILT IN-CHAMBER — the HDEV device layer: the family device set inventoried from the trees (touchscreen first: Novatek NT36672A primary over SPI, Ilitek ILI9881x second source, OmniVision TCM third; Samsung MCD panel; Realtek RT5691 audio; SHUB sensor hub; Exynos IS camera CIS set; GW3x fingerprint stack; NXP PN547 NFC; SM5714/S2MF301 power; Exynos CP modem) and ten house modules written against the documented interfaces — protocol law complete at the interfaces, every bus executor a named empty seat; batteries 82/82 in-chamber (touch 21/21, NFC 11/11, seats 50/50); `libhdev.so` cross-compiled for AArch64 and bloomed out hashed (manifests 36/36 + 2/2 verified host-side)** | Design premise seated (common ARM64 infrastructure; signatures differ; house signs). The `proprietary-files.txt` lists in the reference trees mark the seats it must fill; the payloads are never fetched — the parts are written. First part seated at the Enclave goal's `files/virtio-quarantine/` (source + `libhvk.so`, AArch64). Strike 2's part set seated at `files/virtio-quarantine/strike-2/` (inventory + HDEV source + `libhdev.so`, AArch64; run report `strike-2/RUN-REPORT.md`). Tier DESIGN/SIM per Plate III: no HDEV module has issued a byte to real hardware. |
+| 2 | **Vulkan driver work** — cross-platform graphics drivers written once against Vulkan, so the platform underneath stops mattering | BENCH SEATED + DRIVER LAYER FIRST STRIKE (2026-12-07) — the vulkan-toolbox bench stands (desk's run 6/6); and the Plate II stack is now authored as HVK: HAL telemetry filter complete at its interface, PanVK-pattern core seat (published ICD entry points, Mali-G68 MP2 descriptor, command state law, submission validation), gralloc + DRM shims; built in-chamber for x86_64 (batteries 16/16 + 38/38) and cross-built for aarch64 | The GPU executor is an EMPTY SEAT, named as such in the code — the core validates and refuses honestly; nothing is issued to hardware. The s5e8535 org's real graphics tree (`slsi-linaro_graphics`) stands pinned here as reference. Roadmap of record (founder, 2026-12-07 14:56 EST): correct cross-platform drivers first, then up — full ARM silicon with the house's own firmware. **Amended 2026-12-07:** the device-driver set beside this row's graphics core — touchscreen first, then panel, audio, sensors, camera, fingerprint, NFC, power, modem — was struck as strike 2 and is recorded under row 1 (the HDEV device layer). |
 | 3 | **Resonantia — the house DAW** | BUILT through Stage D — player v0.5-stageD built, proofed, pushed, and released; the seal awaits the founder's word; install stands at his gate | The flagship this device road serves (founder's designation, 2026-12-07: "resonantia was going to be the DAW"). Tier 0 residency — Resonantia as resident native layer on this device — is the next strike after the seal. |
 | 4 | **Amoral Agent app** — the Device Care replacement, no Samsung code in the final build | CHARTERED — Grok's charter weighed by the desk (13 claims: AGREES 5 · PARTS 4 · NEW 4 · FAILS 0); the replacement mapping stands in this repo as far as the reads in hand carry it | Build not started. The mapping is `DEVICE-CARE-REPLACEMENT-MAPPING.md`. |
 | 5 | **PQPE NDK backend** — the post-quantum backend the Amoral Agent wraps | CORE BUILT — at the pqpe-ndk seat: liboqs 0.16.0, arm64-v8a outputs (Qasparr/pqpe-native); demo syntax-verified only | The treatise that specifies it stands as an exhibit, weighed 2026-12-07; its seating awaits the founder's pen. |
-| 6 | **House kernel build** — the s5e8535 kernel built from the public source with the house toolchain | BLOCKED — the org's kernel repo is uncloned; its clone was halted at an execution-risk checkpoint and is not resumed without the founder's explicit word on processing the cloned trees | Scoped feasible on this machine as a standalone build (hours) once the checkpoint lifts. |
-| 7 | **a16x device tree** — the SM-S166V's own device seat, authored by the house from the A14 platform reference | NOT STARTED — no a16x tree exists in the org (the reference trees are A146B, Galaxy A14 5G) | A future house part: the platform layer carries; the device layer is authored here when the road reaches it. |
+| 6 | **House kernel build** — the s5e8535 kernel built from the public source with the house toolchain | CLONED + SEARCHED IN-CHAMBER (2026-12-07); BUILD NOT YET ATTEMPTED — under the founder's stamped virtio quarantine road, the kernel tree was cloned fresh inside the disposable guest (depth 1, HEAD `906601a2`; the morning's partial host clone was not found on the desk and the fresh clone stands in its place), counted (81,728 files / 1,589,202,049 bytes / 41,623,225 lines, worktree) and searched entire for the Device Care mapping's kernel column | The checkpoint stands on the desk itself, unchanged; the chamber is the road around it. The kernel BUILD (a14x_defconfig stands in the tree) is the next strike on this row, scoped feasible as a standalone in-chamber build. |
+| 7 | **a16x device tree** — the SM-S166V's own device seat, authored by the house from the A14 platform reference | NOT STARTED — no a16x tree exists in the org (the reference trees are A146B, Galaxy A14 5G). **Amended 2026-12-07 (strike 2): the in-chamber inventory searched for A16 evidence and found none — no a16x board DTS in the kernel tree, no A16 name evidence (a16x / S166 / A166) in either device tree; every A16-specific part assignment is NOT DETERMINED BY TREE** | A future house part: the platform layer carries; the device layer is authored here when the road reaches it. |
 | 8 | **Flash tool + ARMv22X benches** | EXISTING — in the house's samsungknoxxxedtf-out repo; the desk ran its four batteries 2026-12-07: 76 checks, 76 passed | The tool is verified as a software battery. Nothing in this ledger aims it at the locked unit; the standing fence (no boot-chain bypass, no Samsung key material) stands untouched. |
 
 ## Reading of the ledger
 
 - **Built:** Resonantia through Stage D (unsealed); the PQPE core;
-  the flash tool's batteries; the Vulkan bench.
-- **Chartered:** the Amoral Agent; the vendor layer's premise.
+  the flash tool's batteries; the Vulkan bench; **the HVK driver
+  layer's first strike (2026-12-07, in-chamber, aarch64 artifact
+  bloomed out)**; **the HDEV device layer (strike 2, 2026-12-07,
+  in-chamber: ten modules, batteries 82/82, AArch64 `libhdev.so`
+  bloomed out) — protocol law at the interfaces, executors
+  empty**.
+- **Chartered:** the Amoral Agent; the vendor layer's premise —
+  its authorship now begun (row 1).
 - **Blocked:** the kernel — at the checkpoint, by the checkpoint's
-  own terms, until the founder's explicit word.
-- **Not started:** the vendor layer's authorship; the Vulkan
-  driver layer proper; the a16x device tree.
+  own terms, until the founder's explicit word. **Amended
+  2026-12-07:** the founder's word came as architecture — the
+  virtio quarantine road — and under it the kernel stands cloned,
+  counted, and searched in-chamber; its BUILD is not yet
+  attempted, and the checkpoint stands on the desk itself.
+- **Not started:** the a16x device tree (strike 2's inventory
+  found no A16 evidence in the trees to start it from); the
+  HVK GPU executor (empty seat, named in the code); the HDEV
+  bus executors (empty seats, named in the code, one per
+  module).
 
 The ledger is amended as parts move; a part's prior state is
 marked, never vanished.

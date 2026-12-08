@@ -183,6 +183,90 @@ Six function surfaces mapped:
   the checkpoint, is this document's second seating, and the
   partings between the two seatings will be printed, not merged.
 
+## 2.5 Second seating — the kernel column (2026-12-07, in-chamber)
+
+The founder's word lifted the checkpoint by architecture the same
+day (14:53–14:54 EST: the virtio quarantine road, stamped twice):
+the cloned trees were processed **only inside a disposable x86_64
+virtio guest**, the kernel tree cloned fresh inside the chamber
+(depth 1, HEAD `906601a2`), and the results bloomed out as hashed
+files, verified host-side by reading. The morning's partial kernel
+clone was **not found on the desk** (name searches across the
+workspace returned nothing); the chamber's fresh clone stands in
+its place, and that parting is printed here rather than merged.
+The first seating above stands unaltered; this section fills the
+kernel column it left open. Full results: the quarantine run
+report and `results/device-care-search.txt` at the Enclave goal's
+`files/virtio-quarantine/` seat.
+
+**The governing finding survives full depth.** Device Care's
+names — "device care", `device_care`, `devicecare`, "smart
+manager", `smartmanager`, `com.samsung.android.sm`, "samsung
+device care" — return **zero hits in all five trees, the kernel
+included**. The one `sdhms` reference remains the single hit in
+the common tree's init script; the kernel adds none. Grok's
+"13 files, 5 locations, 9 references" for Device Care in the
+trees is closed: the count is zero, at every depth the desk can
+reach. The replacement is authored, not found — now proven for
+the kernel column too.
+
+Kernel column, row by row (hit counts are files in
+`android_kernel_samsung_s5e8535`, single-pass literal search,
+in-chamber):
+
+- **1.1 Battery health — SEARCHED.** The kernel carries the full
+  Samsung battery stack the house route rides on: `power_supply`
+  481 files; `fuelgauge` 85 (incl. Samsung's own
+  `drivers/battery/fuelgauge/sm5714_fuelgauge/` and the
+  `s2mf301_fuelgauge` Kconfig seat); `battery health` 8 (incl.
+  `drivers/battery/common/sec_battery.c` and
+  `drivers/power/supply/samsung/s2m_chg_manager.c`); `max777` 18;
+  `s2mu` 33; `charger-manager` 9. The fuel-gauge and charger
+  specifics the first seating lacked are here, named.
+- **1.2 Storage — SEARCHED.** `f2fs` 74 files in-kernel, with the
+  common tree's `fstab.s5e8535` and `BoardConfigCommon.mk`
+  confirming f2fs as the platform filesystem; `sdcardfs` survives
+  only as one hook reference (`fs/dlog_hook.c`); "storage care"
+  names: zero. No storage-care surface exists to replace; the
+  house route stands as the whole answer.
+- **1.3 Security — SEARCHED.** No Device Care security surface
+  (`mcafee` 0, `securitymanager` 0, "device security" 2 — generic
+  LSM documentation only). The kernel's own security seat is
+  named instead: `selinux` 173 files, and Samsung's in-kernel
+  mechanisms under `knox` 25 — `security/samsung/defex_lsm/`
+  (DEFEX) and `security/kzt/` — which are the kernel-side facts
+  the house's PQVTPM/Keystore route already assumes.
+- **1.4 Memory — SEARCHED.** `zram` 58 files in-kernel (plus the
+  a14x `modules.load` seat and the common tree's fstab /
+  vendor.prop / overlay seats): zram is the platform's memory
+  mechanism. `lowmemorykiller` and "low memory killer": zero —
+  the killer lives in userspace `lmkd`, whose only kernel seat
+  is `drivers/staging/android/lmkd_debug.c` (6 files carry
+  `lmkd`). "memory care": zero.
+- **1.5 Diagnostics — SEARCHED.** `sdhms` in kernel: zero.
+  `sslog` 3 hits, of which one is a Samsung seat
+  (`include/soc/samsung/exynos/debug-snapshot.h`) and two are
+  m68k assembly false positives; "device diagnostic" 5 hits, all
+  generic ATA documentation/code. No Samsung diagnostic-daemon
+  hooks of the Device Care kind exist in the kernel tree.
+- **1.6 Battery stats & power — SEARCHED.** `batterystats` and
+  "battery stats": zero in-kernel (batterystats is a framework
+  service, as the house route states). `power_profile` 33 hits
+  are **all AMDGPU/Radeon GPU power-profile false positives** —
+  zero relevant to Android's `power_profile.xml`, which stays a
+  device-tree seat (a14x). The real kernel seats found:
+  `thermal_info` 6 (incl. the Exynos GPU thermal seat
+  `drivers/gpu/arm/exynos/frontend/gpex_thermal.c`, beside the
+  common tree's `common.mk` reference) and `sec_charger` 1
+  (`drivers/battery/common/sec_charging_common.h`).
+
+Second-seating tally: **kernel column SEARCHED on 6 of 6 rows.**
+FOUND IN READS rises accordingly — every row now carries its
+kernel seat or its sworn kernel negative. The partings from the
+first seating are the ones printed above: the partial clone not
+found (fresh clone taken), and the `power_profile` term's false
+positives named rather than counted.
+
 ## 3. Four elements
 
 - **Inputs:** the pre-checkpoint reads of the four pinned trees;
